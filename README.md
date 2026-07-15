@@ -1,0 +1,186 @@
+# EduGuard Academic Integrity Platform
+
+EduGuard is a full-stack academic integrity platform for universities and schools. It supports role-based workflows for students, lecturers, and administrators, combining assignment submission, plagiarism evidence, AI-generated text risk analysis, feedback, marking, reporting, communication, and administrative analytics in one web application.
+
+## Project Overview
+
+EduGuard is designed as a review-support system rather than an automatic misconduct decision engine. The platform surfaces plagiarism and AI-risk evidence through highlighted spans, similarity details, confidence indicators, downloadable reports, and lecturer-controlled false-detection review workflows.
+
+Core capabilities include:
+
+- Student, lecturer, and administrator authentication flows
+- Role-based dashboards and protected routes
+- Class, assignment, and submission management
+- PDF submission validation and upload finalisation
+- Plagiarism evidence extraction and report generation
+- AI-generated text risk scoring using linguistic and similarity signals
+- Lecturer false-detection review with justification and recalculation
+- Marking, feedback, announcements, and communication threads
+- Admin analytics, platform management, and user oversight
+- Backend pytest suites, frontend unit tests, Playwright E2E tests, Postman collections, and k6 smoke tests
+
+
+## Interface Preview
+
+| Student Login | Lecturer Login | Administrator Login |
+|---|---|---|
+| ![Student login](docs/screenshots/student-login.png) | ![Lecturer login](docs/screenshots/lecturer-login.png) | ![Admin login](docs/screenshots/admin-login.png) |
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, Redux Toolkit, TanStack Query, React Router, React Hook Form, Zod, Tailwind CSS |
+| Backend | Python, FastAPI, SQLAlchemy, Pydantic, Uvicorn |
+| Database | PostgreSQL |
+| AI / Integrity Analysis | Text extraction, lexical similarity, semantic scoring, AI-risk heuristics, optional transformer/perplexity configuration |
+| Background Processing | Celery, RabbitMQ, Redis |
+| Storage | Local development storage with optional S3-compatible object storage support |
+| Testing | Pytest, Vitest, React Testing Library, Playwright, Postman/Newman, k6 |
+
+## Architecture
+
+```text
+eduguard-academic-integrity-platform/
+├── backend/                 # FastAPI API, database models, services, AI/integrity analysis, tests
+├── frontend/                # React/TypeScript client with student, lecturer, and admin workspaces
+├── postman/                 # API regression collections
+├── tests/performance/       # k6 smoke and performance scripts
+├── tests/test-data/         # Small deterministic files used by validation assets
+├── docs/                    # Architecture, setup, testing, security, and traceability documentation
+├── docker-compose.yml       # Local PostgreSQL, RabbitMQ, and Redis services
+└── README.md
+```
+
+## Main Workflows
+
+### Student Workspace
+
+Students can view classes, browse assignment cards, inspect assignment details, submit PDF files, track upload/finalisation status, view published integrity reports, access marked work, and communicate through relevant feedback or class contexts.
+
+### Lecturer Workspace
+
+Lecturers can manage classes and assignments, review submitted files, inspect AI and plagiarism evidence, download highlighted reports, handle false detections with justification, mark submissions, publish feedback, and communicate with students.
+
+### Admin Workspace
+
+Administrators can view platform-level statistics, manage users and roles, oversee classes, review institution-level integrity reports, manage announcements, and access platform settings/help pages.
+
+## Local Setup
+
+### 1. Start local infrastructure
+
+```bash
+docker compose up -d postgres rabbitmq redis
+```
+
+### 2. Backend setup
+
+```bash
+cd backend
+cp .env.example .env
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Backend health check:
+
+```text
+http://127.0.0.1:8000/health
+```
+
+### 3. Celery worker
+
+Open a second terminal:
+
+```bash
+cd backend
+source .venv/bin/activate
+celery -A app.workers.celery_app.celery_app worker --loglevel=INFO
+```
+
+### 4. Frontend setup
+
+Open a third terminal:
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Frontend development server:
+
+```text
+http://127.0.0.1:5173
+```
+
+## Testing and Validation
+
+### Backend tests
+
+```bash
+cd backend
+source .venv/bin/activate
+python -m pytest app/tests -q
+```
+
+### Frontend unit tests
+
+```bash
+cd frontend
+npm test
+```
+
+### Browser tests
+
+```bash
+cd frontend
+npx playwright install chromium
+npm run e2e
+```
+
+### API regression tests
+
+```bash
+newman run postman/user_access_management.postman_collection.json --env-var baseUrl=http://127.0.0.1:8000
+newman run postman/document_management.postman_collection.json --env-var baseUrl=http://127.0.0.1:8000
+newman run postman/integrity_detection.postman_collection.json --env-var baseUrl=http://127.0.0.1:8000
+```
+
+### k6 smoke tests
+
+```bash
+k6 run tests/performance/user_access_management_login.k6.js -e BASE_URL=http://127.0.0.1:8000
+k6 run tests/performance/document_management_upload.k6.js -e BASE_URL=http://127.0.0.1:8000
+k6 run tests/performance/integrity_detection.k6.js -e BASE_URL=http://127.0.0.1:8000
+```
+
+## Configuration
+
+Backend configuration is provided through `backend/.env`. Frontend configuration is provided through `frontend/.env`. Example files are included for local development.
+
+Important configuration areas:
+
+- `DATABASE_URL` for PostgreSQL
+- `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND` for background processing
+- `GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CLIENT_ID` for OAuth integration
+- AI scoring thresholds and optional model settings
+- Optional S3-compatible storage settings
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md) — system architecture and component responsibilities
+- [`docs/setup.md`](docs/setup.md) — local setup and runtime commands
+- [`docs/testing.md`](docs/testing.md) — backend, frontend, API, and performance validation
+- [`docs/api-collections.md`](docs/api-collections.md) — Postman/Newman collection overview
+- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) — security, privacy, and review-support design
+- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) — traceability for major validation areas
+
+## Project Status
+
+EduGuard is a final-year capstone implementation with a working full-stack codebase, validation assets, and role-based academic integrity workflows. The implementation is suitable for local development, demonstration, regression testing, and further extension into a production-ready deployment.

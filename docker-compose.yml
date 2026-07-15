@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eduguard-postgres
+    environment:
+      POSTGRES_DB: eduguard
+      POSTGRES_USER: eduguard_admin
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5433:5432"
+    volumes:
+      - eduguard-postgres-data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: eduguard-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7-alpine
+    container_name: eduguard-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  eduguard-postgres-data:
