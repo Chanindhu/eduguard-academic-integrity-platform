@@ -64,14 +64,16 @@ Core capabilities include:
 
 ```text
 eduguard-academic-integrity-platform/
-‚îú‚îÄ‚îÄ backend/                 # FastAPI API, database models, services, AI/integrity analysis, tests
-‚îú‚îÄ‚îÄ frontend/                # React/TypeScript client with student, lecturer, and admin workspaces
-‚îú‚îÄ‚îÄ postman/                 # API regression collections
-‚îú‚îÄ‚îÄ tests/performance/       # k6 smoke and performance scripts
-‚îú‚îÄ‚îÄ tests/test-data/         # Small deterministic files used by validation assets
-‚îú‚îÄ‚îÄ docs/                    # Architecture, setup, testing, security, and traceability documentation
-‚îú‚îÄ‚îÄ docker-compose.yml       # Local PostgreSQL, RabbitMQ, and Redis services
-‚îî‚îÄ‚îÄ README.md
+|-- backend/                  # FastAPI API, models, services, AI/integrity analysis, tests
+|-- frontend/                 # React/TypeScript client for student, lecturer, and admin flows
+|-- docs/                     # Architecture, setup, testing, screenshots, security, traceability
+|-- postman/                  # API regression collections and local environments
+|-- tests/
+|   |-- performance/          # k6 smoke/performance scripts
+|   `-- test-data/            # Small deterministic files used by validation assets
+|-- docker-compose.yml        # Local PostgreSQL, RabbitMQ, and Redis services
+|-- .gitignore
+`-- README.md
 ```
 
 ## Main Workflows
@@ -196,12 +198,12 @@ Important configuration areas:
 
 ## Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) ‚Äî system architecture and component responsibilities
-- [`docs/setup.md`](docs/setup.md) ‚Äî local setup and runtime commands
-- [`docs/testing.md`](docs/testing.md) ‚Äî backend, frontend, API, and performance validation
-- [`docs/api-collections.md`](docs/api-collections.md) ‚Äî Postman/Newman collection overview
-- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) ‚Äî security, privacy, and review-support design
-- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) ‚Äî traceability for major validation areas
+- [`docs/architecture.md`](docs/architecture.md) ‚Äö√Ñ√Æ system architecture and component responsibilities
+- [`docs/setup.md`](docs/setup.md) ‚Äö√Ñ√Æ local setup and runtime commands
+- [`docs/testing.md`](docs/testing.md) ‚Äö√Ñ√Æ backend, frontend, API, and performance validation
+- [`docs/api-collections.md`](docs/api-collections.md) ‚Äö√Ñ√Æ Postman/Newman collection overview
+- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) ‚Äö√Ñ√Æ security, privacy, and review-support design
+- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) ‚Äö√Ñ√Æ traceability for major validation areas
 
 ## Project Status
 
