@@ -1,6 +1,15 @@
-# EduGuard Academic Integrity Platform
+# EduGuard - Flagship AI Academic Integrity Platform
 
-EduGuard is a full-stack academic integrity platform for universities and schools. It supports role-based workflows for students, lecturers, and administrators, combining assignment submission, plagiarism evidence, AI-generated text risk analysis, feedback, marking, reporting, communication, and administrative analytics in one web application.
+EduGuard is my flagship full-stack academic integrity platform for universities and schools. It supports role-based workflows for students, lecturers, and administrators, combining assignment submission, plagiarism evidence, AI-generated text risk analysis, feedback, marking, reporting, communication, and administrative analytics in one web application.
+
+## Why This Is the Flagship Project
+
+EduGuard is the clearest demonstration of my AI engineering and product-building work because it brings together full-stack delivery, AI-assisted evidence review, role-based workflows, background processing, reporting, and validation assets in one cohesive platform.
+
+- **AI + integrity workflow:** plagiarism evidence, AI-writing risk indicators, lecturer review controls, recalculation support, and downloadable reports.
+- **Production-style architecture:** React/TypeScript frontend, FastAPI backend, PostgreSQL, Celery, RabbitMQ, Redis, object-storage hooks, and Docker-based local infrastructure.
+- **Real user surfaces:** separate student, lecturer, and administrator dashboards with protected routes and task-specific workflows.
+- **Proof-led delivery:** screenshots, architecture notes, setup docs, test suites, Postman collections, and k6 smoke tests are kept with the code.
 
 ## Project Overview
 
@@ -26,6 +35,19 @@ Core capabilities include:
 |---|---|---|
 | ![Student login](docs/screenshots/student-login.png) | ![Lecturer login](docs/screenshots/lecturer-login.png) | ![Admin login](docs/screenshots/admin-login.png) |
 
+## Proof and Validation Evidence
+
+| Evidence | Where to inspect it | What it proves |
+|---|---|---|
+| Product screenshots | [`docs/screenshots/`](docs/screenshots/) | Student, lecturer, and admin workflows are implemented as real UI surfaces. |
+| Architecture documentation | [`docs/architecture.md`](docs/architecture.md) | The platform has an explicit frontend, backend, database, queue, cache, and storage design. |
+| Setup guide | [`docs/setup.md`](docs/setup.md) | The application can be run locally with documented infrastructure and service steps. |
+| Test documentation | [`docs/testing.md`](docs/testing.md) | Backend, frontend, browser, API, and performance validation paths are documented. |
+| Traceability assets | [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) | Requirements are connected to test strategy and validation coverage. |
+| API regression coverage | [`postman/`](postman/) and [`docs/api-collections.md`](docs/api-collections.md) | Key API workflows are organized into runnable collections. |
+| Performance smoke tests | [`tests/performance/`](tests/performance/) | k6 scripts exist for lightweight load and smoke validation. |
+| Security and privacy notes | [`docs/security-and-privacy.md`](docs/security-and-privacy.md) | The project documents role boundaries, evidence handling, and privacy considerations. |
+
 ## Technology Stack
 
 | Layer | Technologies |
@@ -42,14 +64,14 @@ Core capabilities include:
 
 ```text
 eduguard-academic-integrity-platform/
-├── backend/                 # FastAPI API, database models, services, AI/integrity analysis, tests
-├── frontend/                # React/TypeScript client with student, lecturer, and admin workspaces
-├── postman/                 # API regression collections
-├── tests/performance/       # k6 smoke and performance scripts
-├── tests/test-data/         # Small deterministic files used by validation assets
-├── docs/                    # Architecture, setup, testing, security, and traceability documentation
-├── docker-compose.yml       # Local PostgreSQL, RabbitMQ, and Redis services
-└── README.md
+‚îú‚îÄ‚îÄ backend/                 # FastAPI API, database models, services, AI/integrity analysis, tests
+‚îú‚îÄ‚îÄ frontend/                # React/TypeScript client with student, lecturer, and admin workspaces
+‚îú‚îÄ‚îÄ postman/                 # API regression collections
+‚îú‚îÄ‚îÄ tests/performance/       # k6 smoke and performance scripts
+‚îú‚îÄ‚îÄ tests/test-data/         # Small deterministic files used by validation assets
+‚îú‚îÄ‚îÄ docs/                    # Architecture, setup, testing, security, and traceability documentation
+‚îú‚îÄ‚îÄ docker-compose.yml       # Local PostgreSQL, RabbitMQ, and Redis services
+‚îî‚îÄ‚îÄ README.md
 ```
 
 ## Main Workflows
@@ -174,12 +196,12 @@ Important configuration areas:
 
 ## Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) — system architecture and component responsibilities
-- [`docs/setup.md`](docs/setup.md) — local setup and runtime commands
-- [`docs/testing.md`](docs/testing.md) — backend, frontend, API, and performance validation
-- [`docs/api-collections.md`](docs/api-collections.md) — Postman/Newman collection overview
-- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) — security, privacy, and review-support design
-- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) — traceability for major validation areas
+- [`docs/architecture.md`](docs/architecture.md) ‚Äî system architecture and component responsibilities
+- [`docs/setup.md`](docs/setup.md) ‚Äî local setup and runtime commands
+- [`docs/testing.md`](docs/testing.md) ‚Äî backend, frontend, API, and performance validation
+- [`docs/api-collections.md`](docs/api-collections.md) ‚Äî Postman/Newman collection overview
+- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) ‚Äî security, privacy, and review-support design
+- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) ‚Äî traceability for major validation areas
 
 ## Project Status
 
