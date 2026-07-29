@@ -198,12 +198,12 @@ Important configuration areas:
 
 ## Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) ‚Äö√Ñ√Æ system architecture and component responsibilities
-- [`docs/setup.md`](docs/setup.md) ‚Äö√Ñ√Æ local setup and runtime commands
-- [`docs/testing.md`](docs/testing.md) ‚Äö√Ñ√Æ backend, frontend, API, and performance validation
-- [`docs/api-collections.md`](docs/api-collections.md) ‚Äö√Ñ√Æ Postman/Newman collection overview
-- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) ‚Äö√Ñ√Æ security, privacy, and review-support design
-- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) ‚Äö√Ñ√Æ traceability for major validation areas
+- [`docs/architecture.md`](docs/architecture.md) - system architecture and component responsibilities
+- [`docs/setup.md`](docs/setup.md) - local setup and runtime commands
+- [`docs/testing.md`](docs/testing.md) - backend, frontend, API, and performance validation
+- [`docs/api-collections.md`](docs/api-collections.md) - Postman/Newman collection overview
+- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) - security, privacy, and review-support design
+- [`docs/test-strategy-and-traceability/`](docs/test-strategy-and-traceability/) - traceability for major validation areas
 
 ## Project Status
 
